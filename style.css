@@ -1,0 +1,32 @@
+@import url('https://fonts.googleapis.com/css2?family=Creepster&family=Rubik:wght@400;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:#1a0000;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;font-family:'Rubik',sans-serif;overflow:hidden;}
+#ui{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:space-between;padding:0 24px;pointer-events:none;z-index:10;}
+.ui-box{font-family:'Creepster',cursive;font-size:22px;color:#ff3333;text-shadow:0 0 10px #ff0000aa;letter-spacing:1px;}
+#canvas{display:block;border:2px solid #550000;box-shadow:0 0 60px #ff000044,0 0 120px #88000022;cursor:none;}
+#overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:rgba(10,0,0,0.88);z-index:20;transition:opacity 0.4s;}
+#overlay h1{font-family:'Creepster',cursive;font-size:56px;color:#ff2222;text-shadow:0 0 20px #ff0000,0 0 40px #880000;letter-spacing:4px;}
+#overlay .sub{font-size:13px;color:#cc4444;letter-spacing:2px;text-transform:uppercase;}
+#overlay .deaths{font-family:'Creepster',cursive;font-size:28px;color:#ff6666;}
+#play-btn{margin-top:10px;padding:14px 40px;background:transparent;border:2px solid #ff2222;color:#ff2222;font-family:'Creepster',cursive;font-size:24px;letter-spacing:2px;cursor:pointer;text-shadow:0 0 10px #ff0000;box-shadow:0 0 20px #ff000044;transition:all 0.15s;}
+#play-btn:hover{background:#ff2222;color:#1a0000;}
+#controls{font-size:11px;color:#773333;letter-spacing:1px;margin-top:4px;}
+
+/* Responsive canvas: keeps the game visible on smaller screens. */
+#canvas {
+  width: min(800px, 96vw);
+  height: auto;
+  aspect-ratio: 8 / 5;
+}
+#overlay {
+  width: min(800px, 96vw);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+}
+@media (max-width: 520px) {
+  #overlay h1 { font-size: clamp(30px, 8vw, 48px); }
+  .ui-box { font-size: 18px; }
+  #ui { padding: 0 12px; }
+  #controls { font-size: 9px; text-align: center; }
+}
